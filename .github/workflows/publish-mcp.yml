@@ -1,0 +1,60 @@
+# Prepared path to publish this server to the official MCP Registry.
+# Uses GitHub Actions OIDC (`mcp-publisher login github-oidc`). No browser
+# device-flow code, no GitHub PAT, no new account.
+#
+# Do NOT run this workflow until QA has given a PASS on this repo and
+# server.json, the Apify Actor is public, and an explicit publish has been
+# approved. This workflow is manual only (workflow_dispatch) so a future
+# git push cannot publish by itself.
+#
+# Namespace: io.github.laxiadi/tender-radar-mcp (personal GitHub namespace).
+# Official guide: https://modelcontextprotocol.io/registry/github-actions
+
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type publish only after a QA PASS and an explicit approval to register"
+        required: true
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.event.inputs.confirm == 'publish'
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Authenticate to MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        run: ./mcp-publisher publish

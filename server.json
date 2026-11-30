@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.laxiadi/tender-radar-mcp",
+  "title": "Tender Radar MCP",
+  "description": "Search public tenders in the EU, UK, France and US SAM.gov through one MCP tool.",
+  "version": "0.1.4",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://laxlabs--tender-radar-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer authentication with your Apify API token. The header value must be the word Bearer, a space, and the token (from Apify Console → Settings → API & Integrations). Prefer a scoped token. Do not put the token value in this file.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/laxiadi/tender-radar-mcp",
+    "source": "github"
+  }
+}
