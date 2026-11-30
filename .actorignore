@@ -1,0 +1,14 @@
+# Files to keep off platform sourceFiles (apify push).
+# The Docker image already excludes these via .dockerignore.
+# Do not use this file to hide secrets — they must not be in the tree at all.
+
+drafts/
+PRICING_STATUS.md
+pricing-not-applied/
+docs/
+test/
+qa_self/
+vitest.config.ts
+*.log
+coverage/
+put_prep/

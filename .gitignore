@@ -1,0 +1,23 @@
+# Secrets — never commit tokens or real env files
+.env
+.env.local
+.env.*.local
+
+# Dependencies and build
+node_modules
+dist
+
+# Local Apify / Crawlee storage
+apify_storage
+crawlee_storage
+storage
+
+# Editor and OS
+.DS_Store
+.idea
+.vscode
+.zed
+
+# Logs and coverage
+*.log
+coverage
