@@ -1,0 +1,24 @@
+{
+  "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["event", "region", "actorId", "runId", "itemCount", "at"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "event": { "label": "Event", "format": "text" },
+          "region": { "label": "Region", "format": "text" },
+          "actorId": { "label": "Wrapped actor", "format": "text" },
+          "runId": { "label": "Run ID", "format": "text" },
+          "itemCount": { "label": "Items", "format": "number" },
+          "at": { "label": "At", "format": "date" }
+        }
+      }
+    }
+  }
+}

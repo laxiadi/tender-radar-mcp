@@ -1,0 +1,81 @@
+{
+  "title": "Tender Radar MCP",
+  "description": "This Actor is a Standby MCP server. Connect an MCP client to the Server URL at /mcp with your Apify API token. The optional fields below are only for a one-off batch or owner smoke run started from the Input tab or the API; they are ignored in Standby mode. Empty input does not start a paid search.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "region": {
+      "title": "Region (batch/smoke only)",
+      "type": "string",
+      "description": "Optional. Used only when you start this Actor as a one-off run, not via Standby. One of EU (TED), UK, FR (BOAMP), US (SAM.gov).",
+      "editor": "select",
+      "enum": [
+        "EU",
+        "UK",
+        "FR",
+        "US"
+      ],
+      "enumTitles": [
+        "EU (TED)",
+        "UK",
+        "France (BOAMP)",
+        "US (SAM.gov)"
+      ]
+    },
+    "keywords": {
+      "title": "Keywords (batch/smoke only)",
+      "type": "array",
+      "description": "Optional keywords for a one-off batch search. Ignored in Standby mode.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cpvCodes": {
+      "title": "CPV codes (batch/smoke only)",
+      "type": "array",
+      "description": "Optional CPV codes for EU, UK or France. Ignored in Standby mode and for US.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "naicsCodes": {
+      "title": "NAICS codes (batch/smoke only)",
+      "type": "array",
+      "description": "Optional NAICS codes for US / SAM.gov. Ignored in Standby mode and for other regions.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publishedFrom": {
+      "title": "Published from (batch/smoke only)",
+      "type": "string",
+      "description": "Inclusive publication start date (YYYY-MM-DD) for a one-off batch search.",
+      "editor": "textfield"
+    },
+    "publishedTo": {
+      "title": "Published to (batch/smoke only)",
+      "type": "string",
+      "description": "Inclusive publication end date (YYYY-MM-DD) for a one-off batch search.",
+      "editor": "textfield"
+    },
+    "limit": {
+      "title": "Limit (batch/smoke only)",
+      "type": "integer",
+      "description": "Maximum results for a one-off batch search (1–100). Default 20.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "onlyOpen": {
+      "title": "Only open (batch/smoke only)",
+      "type": "boolean",
+      "description": "If true (default), a one-off batch search returns only tenders still open for submission.",
+      "editor": "checkbox",
+      "default": true
+    }
+  },
+  "required": []
+}

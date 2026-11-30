@@ -1,0 +1,31 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "tender-radar-mcp",
+  "title": "Tender Radar MCP – EU, UK, France & US Public Tenders",
+  "description": "Unofficial MCP server by LAX Labs. Search public tenders from TED, UK Find a Tender, France BOAMP and SAM.gov through one tool, with a normalized schema. You pay for the underlying Actor runs with your Apify token. Not affiliated with those official sources.",
+  "version": "0.1",
+  "buildTag": "beta",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "meta": {
+    "templateId": "ts-mcp-empty",
+    "family": "Tender Radar",
+    "storeCategories": [
+      "DEVELOPER_TOOLS",
+      "AI",
+      "AUTOMATION"
+    ],
+    "tenancyNote": "Single-tenant Standby: the run starts in the user's Apify account, so their token starts the wrapped Tender Radar Actors and they pay those runs. No MCP-level event price is applied."
+  },
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}
